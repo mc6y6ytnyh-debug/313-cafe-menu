@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>313 CAFE | Digital Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #110e0b;
+      --surface: #1b1612;
+      --surface-2: #241d17;
+      --gold: #d4a853;
+      --gold-soft: rgba(212, 168, 83, 0.16);
+      --gold-border: rgba(212, 168, 83, 0.35);
+      --text: #f7f2ea;
+      --muted: #b5a898;
+      --border: rgba(255, 255, 255, 0.08);
+      --success: #34c77b;
+      --danger: #ff6b6b;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      padding-bottom: 105px;
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 18px 14px 32px;
+    }
+
+    /* Top utility bar */
+    .utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      font-family: inherit;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+      font-size: 0.82rem;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #14100c;
+      padding: 8px 13px;
+    }
+
+    .btn-gold:hover { filter: brightness(1.06); }
+
+    .btn-dark {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--gold-border);
+      padding: 8px 12px;
+    }
+
+    .btn-danger {
+      background: rgba(255, 107, 107, 0.14);
+      color: var(--danger);
+      border: 1px solid rgba(255, 107, 107, 0.3);
+      padding: 6px 10px;
+    }
+
+    /* Brand Header */
+    .brand-header {
+      text-align: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-title {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .brand-tagline {
+      font-size: 0.72rem;
+      letter-spacing: 1.4px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .brand-location {
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* Social + QR Row */
+    .contact-qr-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-top: 14px;
+    }
+
+    .social-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .social-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .qr-card {
+      background: var(--surface-2);
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+      min-width: 112px;
+    }
+
+    .qr-title-en {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.8px;
+    }
+
+    .qr-title-ar {
+      font-size: 0.72rem;
+      color: var(--text);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .qr-img {
+      width: 78px;
+      height: 78px;
+      border-radius: 8px;
+      background: #fff;
+      padding: 4px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Status Pill */
+    .status-row {
+      text-align: center;
+      margin: 14px 0 12px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(52, 199, 123, 0.12);
+      color: var(--success);
+      border: 1px solid rgba(52, 199, 123, 0.28);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Search */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 40px 11px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Category Pills */
+    .cats-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .cats-row::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      white-space: nowrap;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      min-width: 96px;
+    }
+
+    .cat-pill.active {
+      background: var(--gold);
+      color: #14100c;
+      border-color: var(--gold);
+    }
+
+    .cat-ar { display: block; font-size: 0.82rem; font-weight: 800; }
+    .cat-en { display: block; font-size: 0.7rem; opacity: 0.85; font-weight: 600; }
+
+    /* Menu Cards */
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .menu-item {
+      display: grid;
+      grid-template-columns: 84px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+    }
+
+    .item-thumb {
+      width: 84px;
+      height: 84px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: var(--surface-2);
+    }
+
+    .item-info {
+      min-width: 0;
+    }
+
+    .item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .name-ar {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .name-en {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--gold);
+      direction: ltr;
+    }
+
+    .tag-chip {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+
+    .desc-ar {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .desc-en {
+      font-size: 0.74rem;
+      color: #96897a;
+      direction: ltr;
+      text-align: left;
+      margin-top: 2px;
+    }
+
+    .item-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      height: 100%;
+    }
+
+    .price-box {
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    .price-val {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .price-cur {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .add-plus-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .add-plus-btn:hover {
+      background: var(--gold);
+      color: #14100c;
+    }
+
+    .owner-item-actions {
+      display: none;
+      grid-column: 1 / -1;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    body.owner-mode .owner-item-actions {
+      display: flex;
+    }
+
+    /* Owner Editor Drawer/Panel */
+    .owner-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .owner-panel.open { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .field label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .field input, .field select {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+    }
+
+    /* Bottom Order Bar */
+    .order-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94%, 532px);
+      background: var(--surface-2);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      z-index: 40;
+    }
+
+    .order-summary-ar {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .order-summary-en {
+      font-size: 0.74rem;
+      color: var(--muted);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .view-order-btn {
+      background: var(--gold);
+      color: #14100c;
+      border: none;
+      border-radius: 11px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .modal-bg.open { display: grid; }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      width: min(100%, 420px);
+      padding: 18px;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Owner Controls -->
+    <div class="utility-bar">
+      <button class="btn btn-gold" onclick="toggleOwnerPanel()">إدارة المنيو / Edit Menu</button>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-dark" onclick="downloadUpdatedFile()">تحميل index.html</button>
+        <button class="btn btn-dark" onclick="openQrModal()">إعداد الـ QR</button>
+      </div>
+    </div>
+
+    <!-- Owner Editor Panel -->
+    <section class="owner-panel" id="ownerPanel">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:var(--gold); font-size:0.92rem;">إضافة أو تعديل صنف لصاحب المقهى</strong>
+        <button class="btn btn-danger" onclick="resetMenu()">استعادة الافتراضي</button>
+      </div>
+      <form id="menuForm" onsubmit="saveMenuItem(event)">
+        <input type="hidden" id="editId" />
+        <div class="grid-2">
+          <div class="field">
+            <label>الاسم بالعربي *</label>
+            <input type="text" id="nameArInput" required placeholder="مثال: سبانش لاتيه" />
+          </div>
+          <div class="field">
+            <label>Name (EN) *</label>
+            <input type="text" id="nameEnInput" required placeholder="Spanish Latte" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>السعر (د.ب) *</label>
+            <input type="number" step="0.05" min="0" id="priceInput" required placeholder="1.800" />
+          </div>
+          <div class="field">
+            <label>القسم / Category</label>
+            <select id="catInput">
+              <option value="specialty">قهوة مختصة / Specialty Coffee</option>
+              <option value="iced_matcha">ماتشا وبارد / Iced & Matcha</option>
+              <option value="desserts">حلويات ومخبوزات / Desserts & Bakes</option>
+              <option value="hot_brews">مشروبات حارة / Hot Brews</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>شارة مميزة / Tag</label>
+            <select id="tagInput">
+              <option value="">بدون شارة / None</option>
+              <option value="توقيع 313 | Signature">توقيع 313 | Signature</option>
+              <option value="الأكثر طلباً | Bestseller">الأكثر طلباً | Bestseller</option>
+              <option value="جديد • New">جديد • New</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>رفع صورة من الجهاز</label>
+            <input type="file" accept="image/*" onchange="readUploadedPhoto(event)" />
+          </div>
+        </div>
+        <div class="field">
+          <label>الوصف بالعربي</label>
+          <input type="text" id="descArInput" placeholder="وصف مختصر للصنف" />
+        </div>
+        <div class="field">
+          <label>Description (EN)</label>
+          <input type="text" id="descEnInput" placeholder="Short item description" />
+        </div>
+        <div class="field">
+          <label>رابط الصورة / Image URL</label>
+          <input type="text" id="imgInput" placeholder="https://..." />
+        </div>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button type="submit" class="btn btn-gold">حفظ الصنف / Save</button>
+          <button type="button" class="btn btn-dark" onclick="resetForm()">إلغاء</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Brand Header -->
+    <header class="brand-header">
+      <div class="brand-title">
+        <span>313</span>
+        <span>☕</span>
+        <span>CAFE</span>
+      </div>
+      <div class="brand-tagline">SPECIALTY COFFEE • BAHRAIN</div>
+      <div class="brand-location">المحرق، البحرين | Muharraq, Bahrain</div>
+    </header>
+
+    <!-- Social & QR Box -->
+    <div class="contact-qr-box">
+      <div class="social-stack">
+        <a class="social-pill" href="https://instagram.com/313cafe.bh" target="_blank" rel="noopener">
+          <span>📸</span>
+          <span dir="ltr">@313cafe.bh</span>
+        </a>
+        <a class="social-pill" id="waLink" href="https://wa.me/97333384823" target="_blank" rel="noopener">
+          <span>💬</span>
+          <span dir="ltr">+973 3338 4823</span>
+        </a>
+      </div>
+
+      <div class="qr-card">
+        <div class="qr-title-en">SCAN FOR MENU</div>
+        <div class="qr-title-ar">امسح للمنيو</div>
+        <img id="qrImage" class="qr-img" alt="QR Code" src="" />
+      </div>
+    </div>
+
+    <!-- Open Status -->
+    <div class="status-row">
+      <span class="status-badge">● مفتوح • Open: 6:00 AM - 1:00 AM</span>
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="ابحث عن مشروبك | Search menu..."
+        oninput="renderMenu()"
+      />
+      <span class="search-icon">🔍</span>
+    </div>
+
+    <!-- Categories -->
+    <nav class="cats-row" id="catsContainer"></nav>
+
+    <!-- Menu Items -->
+    <main class="items-list" id="menuContainer"></main>
+  </div>
+
+  <!-- Bottom Order Bar -->
+  <div class="order-bar">
+    <div>
+      <div class="order-summary-ar" id="summaryAr">السلة: 0 أصناف • 0.000 د.ب</div>
+      <div class="order-summary-en" id="summaryEn">Cart: 0 items • 0.000 BHD</div>
+    </div>
+    <button class="view-order-btn" onclick="openCartModal()">
+      <div>عرض الطلب</div>
+      <div style="font-size:0.7rem;">View Order</div>
+    </button>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="modal-bg" id="cartModal" onclick="closeModalByBg(event, 'cartModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="color:var(--gold);">الطلب الحالي / Current Order</strong>
+        <button class="btn btn-dark" onclick="closeModal('cartModal')">✕</button>
+      </div>
+      <div id="cartItemsList" style="max-height:240px; overflow-y:auto;"></div>
+      <div id="cartTotalBox" style="margin-top:12px; font-weight:800; color:var(--gold);"></div>
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button class="btn btn-danger" onclick="clearCart()">تفريغ السلة</button>
+        <button class="btn btn-gold" style="flex:1;" onclick="closeModal('cartModal')">تم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Settings Modal -->
+  <div class="modal-bg" id="qrModal" onclick="closeModalByBg(event, 'qrModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="color:var(--gold);">تخصيص رابط رمز QR</strong>
+        <button class="btn btn-dark" onclick="closeModal('qrModal')">✕</button>
+      </div>
+      <div class="field">
+        <label>رابط المنيو أو الحساب المراد ربطه بالـ QR</label>
+        <input type="text" id="qrTargetUrl" placeholder="https://..." />
+      </div>
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button class="btn btn-gold" onclick="applyQrUrl()">تحديث الـ QR</button>
+        <button class="btn btn-dark" onclick="closeModal('qrModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script id="store-data">
+    const STORE_CONFIG = {
+      qrUrl: 'https://instagram.com/313cafe.bh'
+    };
+
+    const INITIAL_ITEMS = [
+      {
+        id: 'm1',
+        cat: 'specialty',
+        tag: 'توقيع 313 | Signature',
+        nameAr: '313 كورتادو',
+        nameEn: '313 Cortado',
+        price: 1.500,
+        descAr: 'إسبريسو مزدوج مع حليب حريري دافئ',
+        descEn: 'Double espresso with velvety warm milk',
+        img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=80'
+      },
+      {
+        id: 'm2',
+        cat: 'iced_matcha',
+        tag: 'الأكثر طلباً | Bestseller',
+        nameAr: 'آيس ماتشا لاتيه',
+        nameEn: 'Iced Matcha Latte',
+        price: 2.100,
+        descAr: 'ماتشا يابانية فاخرة مع حليب بارد وثلج',
+        descEn: 'Premium Japanese matcha with fresh milk and ice',
+        img: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=400&q=80'
+      },
+      {
+        id: 'm3',
+        cat: 'specialty',
+        tag: '',
+        nameAr: 'لاتيه كراميل مملح',
+        nameEn: 'Salted Caramel Latte',
+        price: 1.900,
+        descAr: 'إسبريسو مع كراميل مملح وحليب بارد وثلج',
+        descEn: 'Espresso with salted caramel, cold milk, and ice',
+        img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&q=80'
+      },
+      {
+        id: 'm4',
+        cat: 'desserts',
+        tag: 'جديد • New',
+        nameAr: 'كيكة الزعفران',
+        nameEn: 'Saffron Milk Cake',
+        price: 2.400,
+        descAr: 'كيكة إسفنجية رطبة مشبعة بحليب الزعفران والزعفران الطبيعي',
+        descEn: 'Moist sponge cake soaked in saffron milk cream',
+        img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=80'
+      },
+      {
+        id: 'm5',
+        cat: 'desserts',
+        tag: '',
+        nameAr: 'كرواسون اللوز',
+        nameEn: 'Almond Croissant',
+        price: 1.600,
+        descAr: 'كرواسون فرنسي طازج محشو بكريمة اللوز ورقائق اللوز',
+        descEn: 'Fresh flaky croissant with almond cream and sliced almonds',
+        img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=400&q=80'
+      }
+    ];
+  </script>
+
+  <script>
+    const LS_KEY = 'cafe313_dark_menu_v1';
+    const LS_QR = 'cafe313_qr_url_v1';
+
+    let items = loadStoredItems();
+    let qrUrl = localStorage.getItem(LS_QR) || STORE_CONFIG.qrUrl;
+    let activeCat = 'all';
+    let cart = [];
+
+    const CATEGORIES = [
+      { id: 'all', ar: 'الكل', en: 'All' },
+      { id: 'specialty', ar: 'قهوة مختصة', en: 'Specialty Coffee' },
+      { id: 'iced_matcha', ar: 'ماتشا وبارد', en: 'Iced & Matcha' },
+      { id: 'desserts', ar: 'حلويات ومخبوزات', en: 'Desserts & Bakes' },
+      { id: 'hot_brews', ar: 'مشروبات حارة', en: 'Hot Brews' }
+    ];
+
+    function loadStoredItems() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(INITIAL_ITEMS));
+    }
+
+    function persistItems() {
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function updateQrImage() {
+      const encoded = encodeURIComponent(qrUrl);
+      document.getElementById('qrImage').src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encoded}`;
+    }
+
+    function openQrModal() {
+      document.getElementById('qrTargetUrl').value = qrUrl;
+      document.getElementById('qrModal').classList.add('open');
+    }
+
+    function applyQrUrl() {
+      const val = document.getElementById('qrTargetUrl').value.trim();
+      if (val) {
+        qrUrl = val;
+        localStorage.setItem(LS_QR, qrUrl);
+        updateQrImage();
+      }
+      closeModal('qrModal');
+    }
+
+    function toggleOwnerPanel() {
+      const panel = document.getElementById('ownerPanel');
+      const open = panel.classList.toggle('open');
+      document.body.classList.toggle('owner-mode', open);
+    }
+
+    function readUploadedPhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('imgInput').value = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveMenuItem(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editId').value;
+      const itemObj = {
+        id: editId || ('m-' + Date.now()),
+        cat: document.getElementById('catInput').value,
+        tag: document.getElementById('tagInput').value,
+        nameAr: document.getElementById('nameArInput').value.trim(),
+        nameEn: document.getElementById('nameEnInput').value.trim(),
+        price: parseFloat(document.getElementById('priceInput').value) || 0,
+        descAr: document.getElementById('descArInput').value.trim(),
+        descEn: document.getElementById('descEnInput').value.trim(),
+        img: document.getElementById('imgInput').value.trim() ||
+             'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80'
+      };
+
+      if (editId) {
+        items = items.map(x => x.id === editId ? itemObj : x);
+      } else {
+        items.push(itemObj);
+      }
+      persistItems();
+      resetForm();
+      renderMenu();
+    }
+
+    function editItem(id) {
+      const target = items.find(x => x.id === id);
+      if (!target) return;
+      document.getElementById('ownerPanel').classList.add('open');
+      document.body.classList.add('owner-mode');
+      document.getElementById('editId').value = target.id;
+      document.getElementById('nameArInput').value = target.nameAr;
+      document.getElementById('nameEnInput').value = target.nameEn;
+      document.getElementById('priceInput').value = Number(target.price).toFixed(3);
+      document.getElementById('catInput').value = target.cat;
+      document.getElementById('tagInput').value = target.tag || '';
+      document.getElementById('descArInput').value = target.descAr || '';
+      document.getElementById('descEnInput').value = target.descEn || '';
+      document.getElementById('imgInput').value = target.img || '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteItem(id) {
+      items = items.filter(x => x.id !== id);
+      persistItems();
+      renderMenu();
+    }
+
+    function resetMenu() {
+      items = JSON.parse(JSON.stringify(INITIAL_ITEMS));
+      persistItems();
+      resetForm();
+      renderMenu();
+    }
+
+    function resetForm() {
+      document.getElementById('menuForm').reset();
+      document.getElementById('editId').value = '';
+    }
+
+    function renderCats() {
+      const wrap = document.getElementById('catsContainer');
+      wrap.innerHTML = CATEGORIES.map(c => `
+        <button class="cat-pill ${activeCat === c.id ? 'active' : ''}" onclick="setCat('${c.id}')">
+          <span class="cat-ar">${c.ar}</span>
+          <span class="cat-en">${c.en}</span>
+        </button>
+      `).join('');
+    }
+
+    function setCat(id) {
+      activeCat = id;
+      renderCats();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const filtered = items.filter(item => {
+        const matchCat = activeCat === 'all' || item.cat === activeCat;
+        const matchSearch = !q ||
+          item.nameAr.toLowerCase().includes(q) ||
+          item.nameEn.toLowerCase().includes(q) ||
+          (item.descAr || '').toLowerCase().includes(q) ||
+          (item.descEn || '').toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const list = document.getElementById('menuContainer');
+      list.innerHTML = filtered.map(item => `
+        <article class="menu-item">
+          <img class="item-thumb" src="${item.img}" alt="${item.nameEn}" loading="lazy" />
+          <div class="item-info">
+            <div class="item-head">
+              <span class="name-ar">${item.nameAr}</span>
+              <span class="name-en">${item.nameEn}</span>
+              ${item.tag ? `<span class="tag-chip">${item.tag}</span>` : ''}
+            </div>
+            ${item.descAr ? `<p class="desc-ar">${item.descAr}</p>` : ''}
+            ${item.descEn ? `<p class="desc-en">${item.descEn}</p>` : ''}
+          </div>
+          <div class="item-right">
+            <div class="price-box">
+              <span class="price-val">${Number(item.price).toFixed(3)} BHD</span>
+              <span class="price-cur">د.ب</span>
+            </div>
+            <button class="add-plus-btn" onclick="addToCart('${item.id}')" title="Add">+</button>
+          </div>
+          <div class="owner-item-actions">
+            <button class="btn btn-dark" onclick="editItem('${item.id}')">تعديل / Edit</button>
+            <button class="btn btn-danger" onclick="deleteItem('${item.id}')">حذف / Delete</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const item = items.find(x => x.id === id);
+      if (!item) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: item.id, nameAr: item.nameAr, nameEn: item.nameEn, price: Number(item.price), qty: 1 });
+      }
+      updateOrderBar();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateOrderBar();
+      renderCartModal();
+    }
+
+    function updateOrderBar() {
+      const count = cart.reduce((s, x) => s + x.qty, 0);
+      const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      document.getElementById('summaryAr').textContent = `السلة: ${count} أصناف • ${total.toFixed(3)} د.ب`;
+      document.getElementById('summaryEn').textContent = `Cart: ${count} items • ${total.toFixed(3)} BHD`;
+    }
+
+    function openCartModal() {
+      renderCartModal();
+      document.getElementById('cartModal').classList.add('open');
+    }
+
+    function renderCartModal() {
+      const list = document.getElementById('cartItemsList');
+      const totalBox = document.getElementById('cartTotalBox');
+      if (!cart.length) {
+        list.innerHTML = `<p style="color:var(--muted); padding:10px 0;">السلة فارغة حالياً</p>`;
+        totalBox.textContent = '';
+        return;
+      }
+      list.innerHTML = cart.map(c => `
+        <div class="cart-row">
+          <div>
+            <div><strong>${c.nameAr}</strong> (${c.nameEn})</div>
+            <div style="color:var(--muted); font-size:0.75rem;">الكمية: ${c.qty}</div>
+          </div>
+          <div style="color:var(--gold); font-weight:700;">${(c.price * c.qty).toFixed(3)} BHD</div>
+        </div>
+      `).join('');
+      const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      totalBox.textContent = `الإجمالي / Total: ${total.toFixed(3)} BHD (د.ب)`;
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalByBg(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function downloadUpdatedFile() {
+      const docClone = document.documentElement.cloneNode(true);
+      const dataScript = docClone.querySelector('#store-data');
+      if (dataScript) {
+        dataScript.textContent = `
+    const STORE_CONFIG = ${JSON.stringify({ qrUrl }, null, 2)};
+    const INITIAL_ITEMS = ${JSON.stringify(items, null, 2)};
+  `;
+      }
+      const out = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const blob = new Blob([out], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    updateQrImage();
+    renderCats();
+    renderMenu();
+    updateOrderBar();
+  </script>
+</body>
+</html>
